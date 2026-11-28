@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <rect width="64" height="64" rx="14" fill="#141210"/>
+  <path d="M12 52V28C12 16.954 20.954 8 32 8C43.046 8 52 16.954 52 28V52" stroke="#D4A853" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M18 52V29C18 21.268 24.268 15 32 15C39.732 15 46 21.268 46 29V52" stroke="#D4A853" stroke-opacity="0.35" stroke-width="1.5"/>
+  <text x="32" y="40" text-anchor="middle" fill="#F5EFE6" font-family="Georgia, serif" font-weight="700" font-size="20" letter-spacing="1">AK</text>
+</svg>

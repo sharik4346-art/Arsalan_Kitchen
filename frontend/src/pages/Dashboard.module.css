@@ -1,0 +1,147 @@
+.page {
+  display: flex;
+  flex-direction: column;
+}
+
+.pageHead {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-bottom: 1.35rem;
+}
+
+.heading {
+  font-family: var(--font-serif);
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  line-height: 1.1;
+}
+
+.sub {
+  font-size: 0.86rem;
+  color: var(--text-secondary);
+  margin-top: 0.25rem;
+}
+
+.headLinks {
+  display: flex;
+  gap: 0.65rem;
+}
+
+.waitStrip {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--accent-brass-border);
+  border-radius: var(--radius-lg);
+  padding: 0.75rem 1rem;
+  margin-bottom: 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+}
+
+.waitLeft {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+}
+
+.waitBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--accent-brass);
+}
+
+.waitChips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.waitGuest {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  background-color: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-full);
+  padding: 0.26rem 0.35rem 0.26rem 0.7rem;
+  font-size: 0.76rem;
+  color: var(--text-secondary);
+}
+
+.waitGuest strong {
+  color: var(--text-primary);
+}
+
+.waitGuest span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.2rem;
+}
+
+.waitMeta {
+  color: var(--text-muted);
+}
+
+.seatQuickBtn {
+  padding: 0.18rem 0.55rem;
+  border-radius: var(--radius-full);
+  background-color: var(--accent-brass-soft);
+  color: var(--accent-brass);
+  font-size: 0.72rem;
+  font-weight: 600;
+  transition: all 0.15s ease;
+}
+
+.seatQuickBtn:hover {
+  background-color: var(--accent-brass);
+  color: var(--accent-brass-fg);
+}
+
+.waitAllLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--accent-brass);
+}
+
+.waitAllLink:hover {
+  text-decoration: underline;
+}
+
+.split {
+  display: grid;
+  grid-template-columns: 400px minmax(0, 1fr);
+  gap: 1.35rem;
+  align-items: start;
+}
+
+.leftCol {
+  position: sticky;
+  top: 78px;
+}
+
+.rightCol {
+  min-width: 0;
+}
+
+@media (max-width: 1180px) {
+  .split {
+    grid-template-columns: 1fr;
+  }
+
+  .leftCol {
+    position: static;
+  }
+}

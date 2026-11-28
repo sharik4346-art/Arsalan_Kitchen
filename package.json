@@ -1,0 +1,16 @@
+{
+  "name": "arsalan-kitchen",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Arsalan Kitchen — Royal Mughlai Dining Reservation, Floor Architecture & Waitlist Management System",
+  "scripts": {
+    "dev": "concurrently -n API,WEB -c yellow,cyan \"npm run server\" \"npm run client\"",
+    "server": "npm --prefix backend run start",
+    "client": "npm --prefix frontend run dev",
+    "build": "npm --prefix frontend run build",
+    "install:all": "npm install && npm --prefix backend install && npm --prefix frontend install"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  }
+}
