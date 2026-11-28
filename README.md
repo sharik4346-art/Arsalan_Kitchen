@@ -2,6 +2,8 @@
 
 > A full-stack hospitality operations suite crafted for **Arsalan Kitchen** (Royal Mughlai, Kolkata Dum Biryani & Kebab Dining) — uniting an architectural 12-table dining floor blueprint, intelligent capacity-matched reservations, signature dish pre-orders, a live walk-in waitlist queue, and a zero-config **Node.js 24 + SQLite** REST API.
 
+**Live Demo:** **[https://arsalankitchen.vercel.app/](https://arsalankitchen.vercel.app/)**
+
 ---
 
 ## Table of Contents
