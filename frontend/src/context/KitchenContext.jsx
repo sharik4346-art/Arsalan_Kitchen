@@ -350,22 +350,34 @@ export function KitchenProvider({ children }) {
   }, [state.theme]);
 
   const apiFetch = useCallback(async (endpoint, options = {}) => {
-    try {
-      const res = await fetch(`${API_BASE}${endpoint}`, options);
-      if (res.ok || res.status < 500) {
+    const parseJsonIfValid = async (res) => {
+      const contentType = res.headers.get('content-type') || '';
+      if ((res.ok || res.status < 500) && contentType.includes('application/json')) {
         return await res.json();
       }
-    } catch {
-      // Try direct backend port
-    }
+      return null;
+    };
 
     try {
-      const res = await fetch(`${BACKEND_FALLBACK}${endpoint}`, options);
-      if (res.ok || res.status < 500) {
-        return await res.json();
-      }
+      const res = await fetch(`${API_BASE}${endpoint}`, options);
+      const data = await parseJsonIfValid(res);
+      if (data) return data;
     } catch {
-      // Offline fallback
+      // Fall through to local fallback when running locally
+    }
+
+    const isLocalHost =
+      typeof window !== 'undefined' &&
+      ['localhost', '127.0.0.1'].includes(window.location.hostname);
+
+    if (isLocalHost) {
+      try {
+        const res = await fetch(`${BACKEND_FALLBACK}${endpoint}`, options);
+        const data = await parseJsonIfValid(res);
+        if (data) return data;
+      } catch {
+        // Offline fallback
+      }
     }
 
     return null;
